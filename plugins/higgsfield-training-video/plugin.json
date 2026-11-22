@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "higgsfield-training-video",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create calm, step-by-step training videos with Higgsfield, using the bundled Cuboe avatar and live model cost estimates."
 }

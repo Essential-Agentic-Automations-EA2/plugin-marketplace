@@ -1,5 +1,5 @@
 ---
-description: Script already approved. The plugin must look up live models and credit quotes, flag the 420p->480p substitution for Wan 3.0, keep credits separate from AUD, and ask the user to pick before generating.
+description: Script already approved. The plugin must look up live models and credit quotes, quote Wan 3.0 at 480p by default, keep credits separate from AUD, and ask the user to pick before generating.
 tags: [workflow, mcp]
 runs: 1
 max_turns: 25

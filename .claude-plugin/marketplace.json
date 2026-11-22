@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Claude Code plugins from Essential Agentic Automations.",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {
       "name": "higgsfield-training-video",
       "source": "./plugins/higgsfield-training-video",
       "description": "Create calm, step-by-step training videos with Higgsfield, using the bundled Cuboe avatar and live model cost estimates.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "media",
       "keywords": ["higgsfield", "video", "training"]
     }
