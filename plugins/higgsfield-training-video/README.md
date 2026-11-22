@@ -12,7 +12,7 @@ Turn a learning topic into a calm, step-by-step training video generated with Hi
 
 ## Setup
 
-The plugin bundles the Higgsfield MCP server (`https://mcp.higgsfield.ai/mcp`). On first use, run `/mcp` and authenticate with your Higgsfield account.
+The plugin bundles the Higgsfield MCP server (`https://mcp.higgsfield.ai/mcp`). On first use, open the Higgsfield MCP connection flow (in Codex, use `/mcp` if needed), complete Higgsfield sign-in and authorization in the browser it opens, then return to chat. Never share your password in chat.
 
 ## Usage
 
