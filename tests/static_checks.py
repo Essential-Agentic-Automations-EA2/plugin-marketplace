@@ -115,7 +115,7 @@ def check_plugin(root: Path, name: str, claude_entry: dict, codex_entry: dict):
             err(f"{name}: {sd.name} needs a real description (used to trigger the skill)")
         # Every bundled asset the skill mentions must exist
         for rel in sorted(set(re.findall(r"`((?:assets|scripts|references)/[^`\s]+)`", text))):
-            if not (sd / rel).exists():
+            if not (sd / rel).exists() and not (pdir / rel).exists():
                 err(f"{name}: {sd.name}/SKILL.md references missing file {rel}")
         # Codex agents metadata must point at the same MCP URL
         oy = sd / "agents" / "openai.yaml"

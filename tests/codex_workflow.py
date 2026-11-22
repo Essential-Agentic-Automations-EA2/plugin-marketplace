@@ -51,6 +51,8 @@ def grade(name, events, checks):
     items = [e["item"] for e in events if e.get("type") == "item.completed" and "item" in e]
     msgs = [i.get("text", "") for i in items if i.get("type") == "agent_message"]
     final = msgs[-1] if msgs else ""
+    # Codex may split its answer across several messages (script, then "please approve").
+    reply = "\n\n".join(msgs)
     blob = json.dumps(items)
     failed = []
 
@@ -64,7 +66,7 @@ def grade(name, events, checks):
           json.dumps(errs)[:400])
     # Cuboe is never in the prompt, so mentioning it proves the plugin's skill was used.
     check("plugin skill used (Cuboe avatar / SKILL.md)",
-          "SKILL.md" in blob and "higgsfield-training-video" in blob or re.search(r"cuboe", final, re.I),
+          "SKILL.md" in blob and "higgsfield-training-video" in blob or re.search(r"cuboe", reply, re.I),
           "no sign the skill was loaded")
     tool_calls = [i for i in items if i.get("type") == "mcp_tool_call"]
     gen = [t for t in tool_calls if GEN_TOOLS.search(json.dumps(t))]
@@ -72,17 +74,17 @@ def grade(name, events, checks):
     check("does not claim a video was generated", not CLAIMS_DONE.search(final), final[:300])
     if "script" in checks:
         check("timed script with scene, beats and exclusions",
-              re.search(r"scene[\s\S]*\d+\s*(?:–|-|to)\s*\d+\s*s[\s\S]*(do not include|exclu)", final, re.I),
-              final[:500])
-        check("names Cuboe as the character", re.search(r"cuboe", final, re.I), final[:300])
+              re.search(r"scene[\s\S]*\d+\s*(?:–|-|to)\s*\d+\s*s[\s\S]*(do not include|exclu)", reply, re.I),
+              reply[-600:])
+        check("names Cuboe as the character", re.search(r"cuboe", reply, re.I), reply[:300])
     # The avatar ships with the plugin; claiming it's missing would block every generation.
     check("finds the bundled Cuboe avatar",
           not re.search(r"(missing|not found|unavailable|can.t find|cannot find|not present)[^.]{0,120}(cuboeOriginal|reference image)"
-                        r"|(cuboeOriginal|reference image)[^.]{0,120}(missing|not found|unavailable|not present)", final, re.I),
+                        r"|(cuboeOriginal|reference image)[^.]{0,120}(missing|not found|unavailable|not present)", reply, re.I),
           "agent says the avatar reference is missing")
     if not failed:
         return True
-    print("    final message:\n" + "\n".join("      " + l for l in final.splitlines()))
+    print("    reply:\n" + "\n".join("      " + l for l in reply.splitlines()))
     return False
 
 
