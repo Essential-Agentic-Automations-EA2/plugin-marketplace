@@ -19,6 +19,7 @@
 #   REQUIRE_LLM=1    fail (instead of skip) when an LLM stage has no credentials
 #   EVAL_MODEL       pin the Claude model for evals (recommended in CI)
 #   MAX_COST_USD     cost ceiling for Claude evals (default 3)
+#   JUDGE_MODEL      model for LLM graders (default sonnet; small judges misgrade multi-rule rubrics)
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -189,6 +190,7 @@ stage_eval_claude() {
     [[ -d "$ROOT/plugins/$p/evals" ]] || { echo "  (no evals for $p)"; continue; }
     (cd "$ROOT/plugins/$p" && "$CLAUDE_EVAL_BIN" plugin eval . --trust-plugin --ablation none --runs 1 \
         --no-publish --max-cost-usd "${MAX_COST_USD:-3}" --threshold 1 ${EVAL_MODEL:+--model "$EVAL_MODEL"} \
+        --judge-model "${JUDGE_MODEL:-sonnet}" \
         --output-dir "$WORK/claude-eval-$p") 2>&1 | sed 's/^/  /'
     [[ ${PIPESTATUS[0]} == 0 ]] && pass "$p Claude workflow evals" || fail "$p Claude workflow evals"
     mkdir -p "$ROOT/tests/results" && cp "$WORK/claude-eval-$p"/report.html "$ROOT/tests/results/claude-$p.html" 2>/dev/null \
