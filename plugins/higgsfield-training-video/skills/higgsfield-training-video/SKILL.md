@@ -9,6 +9,7 @@ Use this skill when the user wants to turn a learning topic into a training, rou
 
 ## Required avatar reference
 
+- **Where the file is:** `assets/cuboeOriginal.jpg` is relative to the folder that contains this SKILL.md, i.e. `skills/higgsfield-training-video/assets/cuboeOriginal.jpg` from the plugin root. Look there before concluding it is missing. The plugin-root `assets/cuboe-icon.png` is only the plugin's icon, never the avatar reference.
 - Include `assets/cuboeOriginal.jpg` as an image reference in every video-generation request, including every separately generated clip in a multi-clip lesson. Reuse the same source image throughout the whole lesson.
 - In the prompt, say to keep Cuboe's identity and recognizable toy appearance consistent with the reference. Allow lesson-appropriate pose and movement, while avoiding unrequested changes to the avatar's face, colors, or body design.
 - Use the image as the avatar reference; do not assume its workshop background must appear in every lesson. Describe the requested lesson setting separately.
@@ -51,7 +52,7 @@ At the first use of this plugin in a session, check that the Higgsfield MCP is a
 
 ## Script shape
 
-Use a compact format like this, adapting sections to the lesson rather than forcing irrelevant details:
+Use this compact format. Always include all six headings (SCENE, the timed beats, PACE, AUDIO, CAMERA, DO NOT INCLUDE), even when a section is short; adapt the content of each section to the lesson rather than forcing irrelevant details:
 
 ```text
 SCENE: [setting, subject, reference-image continuity]
