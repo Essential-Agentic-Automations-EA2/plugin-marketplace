@@ -1,0 +1,179 @@
+{
+  "tools": [
+    {
+      "name": "models_explore",
+      "description": "Find generation models. Use recommend with goal + input context; use get for model constraints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "search",
+              "get",
+              "recommend"
+            ]
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "3d"
+            ]
+          },
+          "input": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "estimate_video_cost",
+      "description": "Estimate the credit cost of one video generation request. Takes the same params object as generate_video. Submits no job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "Model ID from the model catalog (required)."
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "resolution": {
+                "type": "string"
+              },
+              "aspect_ratio": {
+                "type": "string"
+              },
+              "generate_audio": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "medias": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "role"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "model"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "params"
+        ]
+      }
+    },
+    {
+      "name": "generate_video",
+      "description": "Generate one direct video request. Price a request with estimate_video_cost first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "Model ID from the model catalog (required)."
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "resolution": {
+                "type": "string"
+              },
+              "aspect_ratio": {
+                "type": "string"
+              },
+              "generate_audio": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "medias": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "role"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "model"
+            ],
+            "additionalProperties": true
+          },
+          "context": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "params"
+        ]
+      }
+    }
+  ]
+}

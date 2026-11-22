@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs the plugin tests before every push. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Free tier always (~10 s). Set PLUGIN_TESTS_FULL=1 to also run the LLM workflow tests.
+# Skip in an emergency with: git push --no-verify
+ROOT="$(git rev-parse --show-toplevel)"
+UPSTREAM="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)"
+export BASE_REF="${UPSTREAM:-}"
+if [[ "${PLUGIN_TESTS_FULL:-0}" == 1 ]]; then
+  exec "$ROOT/tests/run-tests.sh"
+else
+  exec "$ROOT/tests/run-tests.sh" --fast
+fi

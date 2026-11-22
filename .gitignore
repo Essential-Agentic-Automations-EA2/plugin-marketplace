@@ -2,3 +2,6 @@
 .env.*
 .DS_Store
 .claude/settings.local.json
+plugins/*/evals/results/
+tests/results/
+__pycache__/
