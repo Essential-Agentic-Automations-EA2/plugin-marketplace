@@ -1,0 +1,20 @@
+{
+  "name": "essential-agentic-automations",
+  "interface": {
+    "displayName": "Essential Agentic Automations"
+  },
+  "plugins": [
+    {
+      "name": "higgsfield-training-video",
+      "source": {
+        "source": "local",
+        "path": "./plugins/higgsfield-training-video"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

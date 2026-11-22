@@ -1,0 +1,11 @@
+{
+  "name": "higgsfield-training-video",
+  "version": "1.0.0",
+  "description": "Create calm, step-by-step training videos with Higgsfield, using the bundled Cuboe avatar and live model cost estimates.",
+  "author": {
+    "name": "Essential Agentic Automations"
+  },
+  "icon": "./assets/cuboe-icon.png",
+  "keywords": ["higgsfield", "video", "training", "avatar", "cuboe"],
+  "mcpServers": "./.mcp.json"
+}

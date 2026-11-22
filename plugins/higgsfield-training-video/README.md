@@ -1,0 +1,19 @@
+# Higgsfield Training Video
+
+Turn a learning topic into a calm, step-by-step training video generated with Higgsfield. Every clip uses the bundled Cuboe avatar (`skills/higgsfield-training-video/assets/cuboeOriginal.jpg`) as the image reference.
+
+## What it does
+
+1. Clarifies the lesson, including where it takes place (for example, a classroom, playground, bathroom, or community setting).
+2. Writes a timed script (scene, action beats, pace, audio, camera, exclusions) for you to review.
+3. Compares live Higgsfield models with API cost estimates in AUD (RBA exchange rate) and in-app credit quotes shown separately.
+4. Defaults to Wan 3.0 at 420p (or the nearest supported resolution, clearly flagged).
+5. Generates only after you choose a model and approve the spend.
+
+## Setup
+
+The plugin bundles the Higgsfield MCP server (`https://mcp.higgsfield.ai/mcp`). On first use, run `/mcp` and authenticate with your Higgsfield account.
+
+## Usage
+
+Ask something like: "Make a 30-second training video showing how to wash your hands."

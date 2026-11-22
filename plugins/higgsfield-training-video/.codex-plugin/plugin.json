@@ -1,0 +1,25 @@
+{
+  "name": "higgsfield-training-video",
+  "version": "1.0.0",
+  "description": "Create calm, step-by-step training videos with Higgsfield, using the bundled Cuboe avatar and live model cost estimates.",
+  "author": {
+    "name": "Essential Agentic Automations"
+  },
+  "keywords": ["higgsfield", "video", "training", "avatar", "cuboe"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Higgsfield Training Video",
+    "shortDescription": "Script and generate step-by-step training videos with the Cuboe avatar",
+    "longDescription": "Turn a learning topic into a calm, step-by-step training video. Drafts a timed script for review, compares live Higgsfield models with AUD API cost estimates and in-app credit quotes, and generates clips using the bundled Cuboe avatar as the reference image, only after you approve the model and spend.",
+    "developerName": "Essential Agentic Automations",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Make a 30-second training video showing how to wash your hands."
+    ],
+    "composerIcon": "./assets/cuboe-icon.png",
+    "logo": "./assets/cuboe-icon.png",
+    "screenshots": []
+  }
+}
