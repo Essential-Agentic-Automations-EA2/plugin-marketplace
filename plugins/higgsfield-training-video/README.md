@@ -4,7 +4,7 @@ Turn a learning topic into a calm, step-by-step training video generated with Hi
 
 ## What it does
 
-1. Clarifies the lesson, including where it takes place (for example, a classroom, playground, bathroom, or community setting).
+1. Clarifies the lesson and always asks where it takes place (for example, a classroom, playground, bathroom, or community setting) and how long it should be (default 30 seconds).
 2. Writes a timed script (scene, action beats, pace, audio, camera, exclusions) for you to review.
 3. Compares live Higgsfield models with API cost estimates in AUD (RBA exchange rate) and in-app credit quotes shown separately.
 4. Defaults to Wan 3.0 at 480p, checked against the live Higgsfield model catalog (if 480p is ever dropped, the lowest supported resolution is proposed and clearly flagged).
