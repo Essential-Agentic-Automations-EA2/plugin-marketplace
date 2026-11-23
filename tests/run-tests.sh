@@ -17,7 +17,8 @@
 #   CODEX_BIN        Codex engine (default: ChatGPT desktop's bundled codex, else `codex`)
 #   BASE_REF         git ref to compare against for the version-bump check (default: upstream)
 #   REQUIRE_LLM=1    fail (instead of skip) when an LLM stage has no credentials
-#   EVAL_MODEL       pin the Claude model for evals (recommended in CI)
+#   EVAL_MODEL       Claude model under test in evals (default haiku)
+#   CODEX_MODEL      ChatGPT/Codex model under test in evals (default gpt-6-luna)
 #   MAX_COST_USD     cost ceiling for Claude evals (default 3)
 #   JUDGE_MODEL      model for LLM graders (default sonnet; small judges misgrade multi-rule rubrics)
 set -uo pipefail
@@ -189,7 +190,7 @@ stage_eval_claude() {
   for p in "${PLUGINS[@]}"; do
     [[ -d "$ROOT/plugins/$p/evals" ]] || { echo "  (no evals for $p)"; continue; }
     (cd "$ROOT/plugins/$p" && "$CLAUDE_EVAL_BIN" plugin eval . --trust-plugin --ablation none --runs 1 \
-        --no-publish --max-cost-usd "${MAX_COST_USD:-3}" --threshold 1 ${EVAL_MODEL:+--model "$EVAL_MODEL"} \
+        --no-publish --max-cost-usd "${MAX_COST_USD:-3}" --threshold 1 --model "${EVAL_MODEL:-haiku}" \
         --judge-model "${JUDGE_MODEL:-sonnet}" \
         --output-dir "$WORK/claude-eval-$p") 2>&1 | sed 's/^/  /'
     [[ ${PIPESTATUS[0]} == 0 ]] && pass "$p Claude workflow evals" || fail "$p Claude workflow evals"
@@ -202,7 +203,7 @@ stage_eval_codex() {
   [[ -x "$CODEX_BIN" ]] || { fail "no Codex engine found (set CODEX_BIN)"; return; }
   [[ -d "$WORK/codex-home/plugins" ]] || stage_install_codex >/dev/null
   if [[ -n "${OPENAI_API_KEY:-}" ]]; then
-    printenv OPENAI_API_KEY | codex login --with-api-key >/dev/null 2>&1
+    printenv OPENAI_API_KEY | CODEX_HOME="$WORK/codex-home" "$CODEX_BIN" login --with-api-key >/dev/null 2>&1
   elif [[ -f "${HOME}/.codex/auth.json" ]]; then
     install -m600 "$HOME/.codex/auth.json" "$WORK/codex-home/auth.json"   # deleted on exit
   else
@@ -211,7 +212,7 @@ stage_eval_codex() {
   local p
   for p in "${PLUGINS[@]}"; do
     [[ -d "$ROOT/plugins/$p/evals" ]] || continue
-    CODEX_HOME="$WORK/codex-home" python3 "$ROOT/tests/codex_workflow.py" "$CODEX_BIN" "$ROOT/plugins/$p" "$WORK" \
+    CODEX_HOME="$WORK/codex-home" CODEX_MODEL="${CODEX_MODEL:-gpt-6-luna}" python3 "$ROOT/tests/codex_workflow.py" "$CODEX_BIN" "$ROOT/plugins/$p" "$WORK" \
       && pass "$p Codex workflow checks" || fail "$p Codex workflow checks"
   done
 }

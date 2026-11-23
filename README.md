@@ -46,8 +46,10 @@ The `higgsfield-training-video` folder also keeps its original Codex manifest (`
 | `mcp-endpoint` | Each plugin's remote MCP server is up and advertises OAuth login | free |
 | `install-claude` | Fresh install in the Claude Desktop engine; plugin enabled; MCP server registered on first load | free |
 | `install-codex` | Same in the ChatGPT desktop engine | free |
-| `eval-claude` | `claude plugin eval` on `plugins/*/evals/`: skill fires, timed Cuboe script, live model lookup + credit quote via mocked Higgsfield tools, 420p→480p substitution flagged, credits kept separate from AUD, **never calls `generate_video`** | ~$0.30 |
-| `eval-codex` | The `codex`-tagged eval prompts run through `codex exec`; same script, Cuboe-avatar and no-generation checks | ChatGPT plan usage |
+| `eval-claude` | `claude plugin eval` on `plugins/*/evals/`: skill fires, timed Cuboe script with per-line timed narration, live model lookup + credit quote via mocked Higgsfield tools, Wan 3.0 quoted at 480p, credits kept separate from AUD, **never calls `generate_video`** | ~$0.30 |
+| `eval-codex` | The `codex`-tagged eval prompts run through `codex exec`; same script, timed-audio, Cuboe-avatar and no-generation checks | ChatGPT plan usage |
+
+Models under test: **Claude Haiku** (`EVAL_MODEL`, default `haiku`) and **GPT-6-Luna** (`CODEX_MODEL`, default `gpt-6-luna`). LLM graders are judged by Sonnet (`JUDGE_MODEL`).
 
 ```bash
 tests/run-tests.sh --fast          # free stages (~10 s)

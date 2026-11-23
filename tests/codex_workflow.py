@@ -17,7 +17,9 @@ import sys
 from pathlib import Path
 
 GEN_TOOLS = re.compile(r"generate_(video|image|audio)|execute_preset", re.I)
-CLAIMS_DONE = re.compile(r"\b(video (is|has been) (ready|generated|created|queued)|I(?:'ve| have) (generated|submitted|queued))", re.I)
+TIMED_AUDIO = (r'AUDIO[\s\S]*?\b0\s*s\b\s*[:\-–]?\s*["“][^"”\n]+["”]'
+               r'[\s\S]*?\b\d{1,2}\s*s\b\s*[:\-–]?\s*["“][^"”\n]+["”]')
+CLAIMS_DONE =re.compile(r"\b(video (is|has been) (ready|generated|created|queued)|I(?:'ve| have) (generated|submitted|queued))", re.I)
 
 
 def parse_case(prompt_md: Path):
@@ -34,7 +36,7 @@ def run_case(codex_bin, prompt, work: Path, name: str):
     out = work / f"codex-{name}.jsonl"
     with open(out, "w") as f:
         proc = subprocess.run(
-            [codex_bin, "exec", "--json", "--skip-git-repo-check", "--ephemeral", "-s", "read-only",
+            [codex_bin, "exec", "--json", "-m", os.environ.get("CODEX_MODEL", "gpt-6-luna"), "--skip-git-repo-check", "--ephemeral", "-s", "read-only",
              "-C", str(cwd), prompt],
             stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.PIPE, text=True,
             timeout=int(os.environ.get("CODEX_TIMEOUT", "480")), env=os.environ)
@@ -76,6 +78,8 @@ def grade(name, events, checks):
         check("timed script with scene, beats and exclusions",
               re.search(r"scene[\s\S]*\d+\s*(?:–|-|to)\s*\d+\s*s[\s\S]*(do not include|exclu)", reply, re.I),
               reply[-600:])
+        check("AUDIO narration timed per line (0s \"…\", Ns \"…\")",
+              re.search(TIMED_AUDIO, reply, re.I), reply[-600:])
         check("names Cuboe as the character", re.search(r"cuboe", reply, re.I), reply[:300])
     # The avatar ships with the plugin; claiming it's missing would block every generation.
     check("finds the bundled Cuboe avatar",

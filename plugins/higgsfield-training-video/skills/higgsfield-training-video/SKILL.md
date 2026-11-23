@@ -38,7 +38,7 @@ At the first use of this plugin in a session, check that the Higgsfield MCP is a
    - a clear scene and explicit Cuboe/reference-image identity constraints;
    - a timed sequence of visible actions, with one simple action per beat;
    - pace and continuity instructions;
-   - narration and sound instructions, including whether the character speaks;
+   - a timed narration track (see **Timed audio** below) plus sound/music instructions, including whether the character speaks;
    - a fixed camera description when appropriate;
    - exclusions such as unwanted text, extra people, or camera movement.
    Align narration to the action and keep the language suitable for the stated learners. Preserve user-provided wording and constraints unless they conflict with the requested duration or the chosen model's limits. If the lesson exceeds a model's duration limit, split it into clearly ordered clips rather than silently compressing or omitting instruction.
@@ -62,11 +62,42 @@ Xs–Ys [ACTION]: [next action]
 
 PACE: [speed and movement quality; avoid extra actions]
 
-AUDIO: [narrator/speaker, delivery, timed spoken lines, ambience/music]
+AUDIO: [narrator/speaker and delivery; whether Cuboe lip-syncs]
+  0s  "[line spoken during the first beat]"
+  Xs  "[line spoken during the next beat]"
+  ...
+  [ambience/music, volume, no sudden sounds]
 
 CAMERA: [framing, angle, movement or locked-off instruction]
 
 DO NOT INCLUDE: [text/logos/extra people/other unwanted elements]
+```
+
+### Timed audio
+
+Build the AUDIO section from the timed beats so narration and action stay in sync:
+
+- Put each spoken line on its own row, starting with its start time in seconds (`0s`, `4s`, `11s`…), then the line in quotes. Align the timestamp to the start of the beat it describes (or a moment just after it). Start the first line at `0s`, and keep timestamps in increasing order.
+- Make each line fit the gap until the next timestamp. Allow about 2–2.5 spoken words per second, and leave a short pause between lines. If a line does not fit, shorten it or lengthen the beat; never let lines overlap.
+- The last line must finish before the clip ends. Close with a short encouraging or summarising line when it suits the lesson.
+- Say who speaks and how. The default is a warm, gentle narrator voice-over, with Cuboe not lip-syncing, unless the user asks for Cuboe to speak.
+- End with one line for background audio, e.g. soft, light music at low volume, with no sudden sounds. Adapt this to the lesson.
+- When a lesson is split into clips, restart the timestamps at `0s` for each clip.
+
+Example (30-second clip):
+
+```text
+AUDIO: Warm, gentle narrator voice-over (Cuboe does not lip-sync).
+  0s  "Let's find out how we feel."
+  4s  "Look in the mirror. What does your face show?"
+  7s  "How does your body feel inside?"
+  11s "A big smile… that's happy."
+  14s "Droopy face… that's sad."
+  17s "Tight hands… that's angry."
+  21s "Take a slow breath."
+  24s "Now say it: I feel…"
+  27s "Naming your feeling helps. Great job!"
+  Soft, light background music at low volume. No sudden sounds.
 ```
 
 The user's breakfast-routine example is a style reference: simple timed action beats, gentle instructional voice-over, calm pacing, fixed camera, reference-character consistency, and explicit exclusions. Apply those traits when useful; do not force breakfast details or a child audience onto unrelated topics.
