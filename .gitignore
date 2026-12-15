@@ -5,3 +5,12 @@
 plugins/*/evals/results/
 tests/results/
 __pycache__/
+
+# Local secrets, tool state and build output
+!.env.example
+.claude/worktrees/
+.gstack/
+node_modules/
+.venv/
+*.pyc
+*.log
